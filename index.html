@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>KaamKundli — Berozgaar Se Rozgaar Tak</title>
+  <meta name="description"
+    content="AI-powered resume analyser and rewriter. Transform generic resumes into job-specific, high-impact resumes. For students and job seekers in India." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- LIGHTNING BACKGROUND -->
+  <canvas id="lightning-bg" aria-hidden="true"></canvas>
+
+  <!-- BLOBS -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">
+      <img src="assets/logo.png" alt="KaamKundli Logo" class="nav-logo-img" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#upload">Analyse</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#rewrite">Rewrite</a></li>
+      <li><a href="#team">Team</a></li>
+    </ul>
+    <button class="nav-cta" onclick="scrollTo('#upload')">Try Free</button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-tag">
+        <span class="pulse-dot"></span>
+        <span>AI-Powered Resume Intelligence</span>
+      </div>
+      <h1 class="hero-h1 serif">
+        Berozgaar<br />se<br /><em>Rozgaar Tak.</em>
+      </h1>
+      <p class="hero-sub">AI-powered resume analysis for smarter job applications. Know your score, fix your gaps, get
+        hired.</p>
+      <div class="hero-btns">
+        <button class="btn-primary"
+          onclick="document.getElementById('upload').scrollIntoView({behavior:'smooth'})">Upload Resume</button>
+        <button class="btn-ghost" onclick="loadDemo()">Try Demo ✦</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-right-content">
+        <div class="floating-cards-container">
+          <div class="floating-card floating-card-1">
+            <div class="score-ring">
+              <svg viewBox="0 0 44 44">
+                <circle class="bg-ring" cx="22" cy="22" r="18" stroke-dasharray="113" stroke-dashoffset="0" />
+                <circle class="fg-ring" cx="22" cy="22" r="18" stroke-dasharray="113" stroke-dashoffset="28" />
+              </svg>
+            </div>
+            <div>
+              <div class="card-label">Match Score</div>
+              <div class="card-value">78/100</div>
+            </div>
+          </div>
+          <div class="floating-card floating-card-2">
+            <span style="font-size:20px">✅</span>
+            <div>
+              <div class="card-label">Skills Matched</div>
+              <div class="card-value">12 of 15</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-widget reveal">
+        <div class="hero-widget-head">
+          <span>Live insight panel</span>
+          <span class="status-chip">Ready</span>
+        </div>
+        <div class="hero-widget-metrics">
+          <div class="metric-card">
+            <span>Resume score</span>
+            <strong>78</strong><small>/100</small>
+          </div>
+          <div class="metric-card">
+            <span>Skills matched</span>
+            <strong>12</strong><small>/15</small>
+          </div>
+          <div class="metric-card">
+            <span>ATS pulse</span>
+            <strong>91</strong><small>%</small>
+          </div>
+        </div>
+        <div class="hero-widget-footer">
+          <div class="hero-widget-label">Next suggestion</div>
+          <div class="hero-widget-tip" id="heroHint">Add TypeScript to strengthen your frontend profile.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-wrap">
+      <div class="section-tag">What We Do</div>
+      <h2 class="section-h2 serif">Everything your resume<br /><em>actually needs</em></h2>
+      <p class="section-sub">From score to rewrite — KaamKundli handles it all so you can focus on acing the interview.
+      </p>
+      <div class="features-grid">
+        <div class="shimmer-card spotlight-card feature-card reveal reveal-delay-1">
+          <div class="icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4l3 3" />
+            </svg>
+          </div>
+          <h3 class="serif">Relevance Score</h3>
+          <p>Get a 0–100 match score comparing your resume against any job description using semantic AI analysis.</p>
+        </div>
+        <div class="shimmer-card spotlight-card feature-card reveal reveal-delay-2">
+          <div class="icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+              <path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+            </svg>
+          </div>
+          <h3 class="serif">Skill Gap Matrix</h3>
+          <p>Visual breakdown of Matched ✅, Weak ⚠️, and Missing ❌ skills so you know exactly what to fix.</p>
+        </div>
+        <div class="shimmer-card spotlight-card feature-card reveal reveal-delay-3">
+          <div class="icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg>
+          </div>
+          <h3 class="serif">Buzzword Detection</h3>
+          <p>Identify overused, weak, or missing industry keywords that ATS systems and recruiters look for.</p>
+        </div>
+        <div class="shimmer-card spotlight-card feature-card reveal reveal-delay-4">
+          <div class="icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+              <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+          </div>
+          <h3 class="serif">AI Rewrite</h3>
+          <p>Auto-generate a job-optimised version of your resume with stronger language and better formatting.</p>
+        </div>
+        <div class="shimmer-card spotlight-card feature-card reveal reveal-delay-5">
+          <div class="icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+            </svg>
+          </div>
+          <h3 class="serif">Dual Feedback Modes</h3>
+          <p>Choose Friendly 🤝 for gentle guidance or Brutal 💀 for no-filter, savage-honest feedback.</p>
+        </div>
+        <div class="shimmer-card spotlight-card feature-card reveal reveal-delay-1">
+          <div class="icon-wrap">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+          </div>
+          <h3 class="serif">ATS Optimisation</h3>
+          <p>Ensure your resume passes applicant tracking systems with keyword density and format analysis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENCHMARK TABLE -->
+  <section id="benchmark">
+    <div class="section-wrap" style="padding-top:40px">
+      <div class="section-tag">Vs The Rest</div>
+      <h2 class="section-h2 serif">Why <em>KaamKundli</em> wins</h2>
+      <table class="bench-table reveal">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>KaamKundli</th>
+            <th>Generic Tools</th>
+            <th>Manual Review</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>AI Match Score</td>
+            <td><span class="em-val" data-count="100">0</span>/100</td>
+            <td style="color:var(--text-muted)">Basic</td>
+            <td style="color:var(--text-muted)">None</td>
+          </tr>
+          <tr>
+            <td>Skill Gap Analysis</td>
+            <td><span class="check-icon">✓</span></td>
+            <td style="color:var(--text-muted)">Partial</td>
+            <td style="color:var(--text-muted)">Manual</td>
+          </tr>
+          <tr>
+            <td>AI Resume Rewrite</td>
+            <td><span class="check-icon">✓</span></td>
+            <td style="color:var(--text-muted)">Templates</td>
+            <td style="color:var(--text-muted)">None</td>
+          </tr>
+          <tr>
+            <td>Dual Feedback Modes</td>
+            <td><span class="check-icon">✓</span></td>
+            <td style="color:var(--text-muted)">None</td>
+            <td style="color:var(--text-muted)">1 mode</td>
+          </tr>
+          <tr>
+            <td>India-focused</td>
+            <td><span class="check-icon">✓</span></td>
+            <td style="color:var(--text-muted)">No</td>
+            <td style="color:var(--text-muted)">Depends</td>
+          </tr>
+          <tr>
+            <td>Time to Analyse</td>
+            <td><span class="em-val" data-count="30">0</span>s</td>
+            <td style="color:var(--text-muted)">5 min+</td>
+            <td style="color:var(--text-muted)">Days</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- UPLOAD -->
+  <section id="upload">
+    <div class="section-wrap">
+      <div class="section-tag">Start Here</div>
+      <h2 class="section-h2 serif">Upload. Analyse.<br /><em>Transform.</em></h2>
+      <p class="section-sub">Drop your resume and paste the job description. Our AI does the rest in seconds.</p>
+      <div class="upload-wrap reveal">
+        <div>
+          <div class="drop-zone shimmer-card" id="dropZone" onclick="document.getElementById('fileInput').click()">
+            <input type="file" id="fileInput" accept=".pdf,.docx" onchange="handleFile(this)" />
+            <div class="drop-icon">📄</div>
+            <div class="drop-title serif">Drop your resume here</div>
+            <div class="drop-sub">PDF or DOCX · Max 5MB</div>
+            <div id="fileStatus" style="margin-top:12px;font-size:13px;color:var(--emerald);display:none"></div>
+            <div class="progress-bar-wrap" id="progressWrap" style="display:none">
+              <div class="progress-bar-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="jd-area">
+          <label for="jdInput">Job Description</label>
+          <textarea class="jd-textarea" id="jdInput"
+            placeholder="Paste the full job description here…&#10;&#10;E.g. We are looking for a Frontend Developer with experience in React, TypeScript, CSS…"></textarea>
+        </div>
+      </div>
+      <button class="analyze-btn reveal" onclick="runAnalysis()">⚡ Analyse My Resume</button>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard">
+    <div class="section-wrap">
+      <div class="section-tag">Dashboard</div>
+      <h2 class="section-h2 serif">Your Resume<br /><em>Intelligence Report</em></h2>
+      <div class="dash-grid">
+        <div class="shimmer-card spotlight-card score-card reveal">
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 180 180">
+              <circle class="bg-ring" cx="90" cy="90" r="72" stroke-width="6" fill="none"
+                stroke="rgba(255,255,255,0.06)" stroke-dasharray="452" stroke-dashoffset="0" />
+              <circle id="scoreArc" cx="90" cy="90" r="72" stroke-width="6" fill="none" stroke="#10b981"
+                stroke-dasharray="452" stroke-dashoffset="452" stroke-linecap="round" transform="rotate(-90 90 90)"
+                style="transition:stroke-dashoffset 1.5s cubic-bezier(0.16,1,0.3,1)" />
+            </svg>
+            <div class="gauge-text">
+              <div class="gauge-num serif" id="scoreNum">0</div>
+              <div class="gauge-label">/ 100</div>
+            </div>
+          </div>
+          <div class="score-title serif">Match Score</div>
+          <div class="score-sub" id="scoreDesc">Run an analysis to see your resume score.</div>
+        </div>
+        <div class="shimmer-card spotlight-card reveal">
+          <div class="skill-section-title">Skill Gap Analysis</div>
+          <div class="skill-matrix" id="skillMatrix">
+            <div>
+              <div class="skill-section-title">✅ Matched Skills</div>
+              <div class="skill-tags" id="matchedTags">
+                <span class="skill-tag matched">React</span>
+                <span class="skill-tag matched">JavaScript</span>
+                <span class="skill-tag matched">HTML/CSS</span>
+                <span class="skill-tag matched">Git</span>
+              </div>
+            </div>
+            <div>
+              <div class="skill-section-title" style="margin-top:16px">⚠️ Weak Skills</div>
+              <div class="skill-tags" id="weakTags">
+                <span class="skill-tag weak">TypeScript</span>
+                <span class="skill-tag weak">Node.js</span>
+              </div>
+            </div>
+            <div>
+              <div class="skill-section-title" style="margin-top:16px">❌ Missing Skills</div>
+              <div class="skill-tags" id="missingTags">
+                <span class="skill-tag missing">GraphQL</span>
+                <span class="skill-tag missing">Docker</span>
+                <span class="skill-tag missing">AWS</span>
+              </div>
+            </div>
+          </div>
+          <div class="insights-wrap" style="margin-top:24px">
+            <div class="insight-card">
+              <div class="insight-num serif" id="insightMatch">4</div>
+              <div class="insight-label">Matched Skills</div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-num serif" id="insightMiss" style="color:#ef4444">3</div>
+              <div class="insight-label">Missing Skills</div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-num serif" id="insightBuzz">7</div>
+              <div class="insight-label">Buzzwords Found</div>
+            </div>
+            <div class="insight-card">
+              <div class="insight-num serif" id="insightATS" style="color:#f59e0b">B+</div>
+              <div class="insight-label">ATS Grade</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="feedback">
+    <div class="section-wrap">
+      <div class="section-tag">Feedback</div>
+      <h2 class="section-h2 serif">How do you want<br />the <em>truth?</em></h2>
+      <div class="feedback-toggle">
+        <button class="toggle-btn active" id="friendlyBtn" onclick="setMode('friendly')">🤝 Friendly</button>
+        <button class="toggle-btn" id="brutalBtn" onclick="setMode('brutal')">💀 Brutal</button>
+      </div>
+      <div class="feedback-cards">
+        <div class="feedback-card friendly shimmer-card reveal reveal-delay-1">
+          <div class="fb-emoji">🌟</div>
+          <div class="fb-title serif">You're on the right track!</div>
+          <p class="fb-text" id="fb1-friendly">Your experience section shows great initiative. Adding measurable
+            achievements like "increased user engagement by 30%" would really make your profile shine to recruiters.
+            You've got the foundation — just polish it up!</p>
+          <p class="fb-text" id="fb1-brutal" style="display:none">Your experience section is a graveyard of vague
+            responsibilities. "Worked on frontend tasks" tells recruiters absolutely nothing. Add numbers, impact, and
+            specifics — or prepare for the reject pile.</p>
+        </div>
+        <div class="feedback-card friendly shimmer-card reveal reveal-delay-2">
+          <div class="fb-emoji">💡</div>
+          <div class="fb-title serif">Skills section opportunity</div>
+          <p class="fb-text" id="fb2-friendly">You're missing a few in-demand skills like Docker and GraphQL that this
+            role prioritizes. No worries — a quick online course can bridge this gap! Consider adding any related
+            projects too.</p>
+          <p class="fb-text" id="fb2-brutal" style="display:none">You're missing Docker and GraphQL — both listed
+            explicitly in the JD. This isn't optional. The recruiter will filter you out in 6 seconds. Either upskill or
+            stop applying to roles you're unqualified for.</p>
+        </div>
+        <div class="feedback-card friendly shimmer-card reveal reveal-delay-3">
+          <div class="fb-emoji">✏️</div>
+          <div class="fb-title serif">Writing style is clean</div>
+          <p class="fb-text" id="fb3-friendly">Your bullet points are readable but could use stronger action verbs. Try
+            starting with "Architected," "Spearheaded," or "Delivered" instead of "Worked on" or "Helped with." Small
+            change, big impact!</p>
+          <p class="fb-text" id="fb3-brutal" style="display:none">"Helped with" and "worked on" are the resume
+            equivalent of a limp handshake. These phrases make you sound like an intern watching others work. Use power
+            verbs. Every line needs to scream ownership.</p>
+        </div>
+        <div class="feedback-card friendly shimmer-card reveal reveal-delay-4">
+          <div class="fb-emoji">🎯</div>
+          <div class="fb-title serif">ATS compatibility</div>
+          <p class="fb-text" id="fb4-friendly">Your resume scored well on ATS readability. A few formatting tweaks —
+            like avoiding tables and graphics — will help it pass even stricter filters. Keep up the great structure!
+          </p>
+          <p class="fb-text" id="fb4-brutal" style="display:none">Your resume passes basic ATS but don't celebrate yet.
+            You're still in the bottom 40th percentile for this role. The humans who actually read it will see a
+            cookie-cutter, forgettable document. Start over with the rewrite.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REWRITE PANEL -->
+  <section id="rewrite">
+    <div class="section-wrap">
+      <div class="section-tag">AI Rewrite</div>
+      <h2 class="section-h2 serif">Original vs<br /><em>AI-Optimised</em></h2>
+      <p class="section-sub">See exactly what changed and why. Every improvement is intentional.</p>
+      <div class="rewrite-grid reveal">
+        <div class="rewrite-pane original">
+          <div class="rewrite-pane-header">
+            <span>Original Resume</span>
+            <span style="color:var(--text-muted)">Unoptimised</span>
+          </div>
+          <div class="rewrite-content">
+            <p><strong>Experience</strong></p><br />
+            <p>Frontend Developer — XYZ Corp (2022–Present)</p><br />
+            <p>• Worked on frontend tasks using React and JavaScript</p>
+            <p>• Helped the team fix bugs and improve UI</p>
+            <p>• Made some components for the product pages</p>
+            <p>• Assisted in deployment processes</p><br />
+            <p><strong>Skills</strong></p><br />
+            <p>React, JavaScript, HTML, CSS, Git, some experience with Node</p>
+          </div>
+        </div>
+        <div class="rewrite-pane improved">
+          <div class="rewrite-pane-header">
+            <span>AI Rewrite</span>
+            <span>✦ Optimised</span>
+          </div>
+          <div class="rewrite-content">
+            <p><strong>Experience</strong></p><br />
+            <p>Frontend Developer — XYZ Corp (2022–Present)</p><br />
+            <p>• <span class="highlight">Architected</span> and shipped 12+ responsive React components, <span
+                class="highlight">reducing page load time by 34%</span></p>
+            <p>• <span class="highlight">Led bug triage</span> across 3 product cycles, resolving 60+ issues and <span
+                class="highlight">improving user retention by 18%</span></p>
+            <p>• <span class="highlight">Engineered</span> reusable UI library adopted across 4 product teams</p>
+            <p>• <span class="highlight">Automated CI/CD pipeline</span> integration using GitHub Actions</p><br />
+            <p><strong>Skills</strong></p><br />
+            <p><span class="highlight">React · TypeScript · JavaScript · HTML5 · CSS3 · Git · Node.js · REST APIs</span>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end">
+        <button class="download-btn" onclick="downloadResume()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          Download Optimised Resume
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="section-wrap">
+      <div class="section-tag">The Team</div>
+      <h2 class="section-h2 serif">Built with <em>purpose</em></h2>
+      <p class="section-sub">Four builders. One mission — making job applications smarter for every Indian student.</p>
+      <div class="team-grid">
+        <div class="shimmer-card spotlight-card team-card reveal reveal-delay-1">
+          <div class="team-img-wrap">
+            <img src="assets/abhinav.png" alt="Abhinav Verma" />
+          </div>
+          <div class="team-name serif">Abhinav Verma</div>
+          <div class="team-role">Architect</div>
+        </div>
+        <div class="shimmer-card spotlight-card team-card reveal reveal-delay-2">
+          <div class="team-img-wrap">
+            <img src="assets/dhatri.png" alt="Dhatri Naithani" />
+          </div>
+          <div class="team-name serif">Dhatri Naithani</div>
+          <div class="team-role">Frontend Developer</div>
+        </div>
+        <div class="shimmer-card spotlight-card team-card reveal reveal-delay-3">
+          <div class="team-img-wrap">
+            <img src="assets/irshad.png" alt="Irshad Ahmed" />
+          </div>
+          <div class="team-name serif">Irshad Ahmed</div>
+          <div class="team-role">AI / NLP Developer</div>
+        </div>
+        <div class="shimmer-card spotlight-card team-card reveal reveal-delay-4">
+          <div class="team-img-wrap">
+            <img src="assets/ubaid.png" alt="Mohd Ubaid" />
+          </div>
+          <div class="team-name serif">Mohd Ubaid</div>
+          <div class="team-role">Backend Developer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="cta-section reveal">
+      <h2 class="cta-h2 serif">Your dream job<br />is one upload away.</h2>
+      <p class="cta-sub">Stop guessing. Start optimising. It's free.</p>
+      <button class="cta-btn" onclick="document.getElementById('upload').scrollIntoView({behavior:'smooth'})">Analyse My
+        Resume Now</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2024 <span>KaamKundli</span> · Berozgaar Se Rozgaar Tak · Built with ❤️ in India</p>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal-box">
+      <div class="modal-title serif" id="modalTitle">Analysing…</div>
+      <div class="modal-sub" id="modalSub">Running AI analysis on your resume</div>
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="modalProgress"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
